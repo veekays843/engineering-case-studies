@@ -65,7 +65,7 @@ flowchart TB
 
 - Default weights are shown above; each client, and each recruiter on a job, can adjust them.
 - Skills are normalised before matching, so variants of the same skill count once.
-- In AI-first mode, personal details are redacted from the CV text before anything is sent to the model. The model runs at low temperature (0.1) with bounded retries, a configurable per-minute rate limit and cached results. If the AI step fails for a candidate, that candidate is scored by the formula instead of being dropped.
+- In AI-first mode, personal details are redacted from the CV text before anything is sent to the model. The model runs at low temperature (0.1) with bounded retries, a configurable per-minute rate limit and cached results. The model must answer in JSON; every response is parsed and validated against the expected shape, and an invalid response is retried. Each call is logged with the prompt version and model used, so any score can be traced back to the exact prompt that produced it. If the AI step still fails for a candidate, that candidate is scored by the formula instead of being dropped.
 
 ## 5. Engineering decisions
 
